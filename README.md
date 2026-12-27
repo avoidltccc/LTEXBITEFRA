@@ -1,6 +1,6 @@
 # LTEXBITEFRA — Exodus (gratuit, open source, sans cle)
 
-Un seul fichier : `ltexbitefra.py`. Il installe tout (patch Exodus + panel + bridge), puis lance le panel CMD **LTEXBITEFRA V.1.4.0**.
+Un seul fichier : `ltexbitefra.py`. Il installe tout (patch Exodus + panel + bridge), puis lance le panel CMD **LTEXBITEFRA V.1.5.0**.
 
 ## Utilisation
 

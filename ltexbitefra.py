@@ -5,7 +5,7 @@ PORT = 17420
 BASE = "http://127.0.0.1:%d" % PORT
 DISCORD = "https://discord.gg/exolarp"
 STATUS_TAG = ".gg/exolarp"
-PANEL_VERSION = "V.1.4.0"
+PANEL_VERSION = "V.1.5.0"
 LIC_SECRET = b"exo-larp-7f3c9a1e5b2d4860"
 
 try:
@@ -655,8 +655,7 @@ def text_grid(text, font=None):
 
 def load_art():
     try:
-        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "modele.txt")
-        raw = open(p, encoding="utf-8", errors="replace").read().splitlines()
+        raw = _art_txt().splitlines()
         lines = [l.rstrip() for l in raw if l.strip()]
         if lines:
             return lines
@@ -1266,7 +1265,7 @@ def full_console(key=None, exp=None):
     print(HELP)
     while True:
         try:
-            line = input("  > ").strip()
+            line = input("  \x1b[96mltex >\x1b[0m ").strip()
         except (EOFError, KeyboardInterrupt):
             print("")
             break
@@ -1284,9 +1283,11 @@ def main_menu():
         print("")
         show_content_preview()
         print("")
-        print("  \x1b[96m[1]\x1b[0m \x1b[97mOuvrir le panel\x1b[0m \x1b[90m— gratuit, sans cle\x1b[0m")
-        print("  \x1b[93m[2]\x1b[0m \x1b[97mDiscord\x1b[0m \x1b[90m— " + DISCORD + "\x1b[0m")
-        print("  \x1b[91m[0]\x1b[0m \x1b[97mQuitter\x1b[0m")
+        print("  \x1b[38;2;120;200;255m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\x1b[0m")
+        print("   \x1b[96m[1]\x1b[0m  \x1b[1;97mOuvrir le panel\x1b[0m    \x1b[90m•  gratuit, sans cle\x1b[0m")
+        print("   \x1b[93m[2]\x1b[0m  \x1b[97mDiscord\x1b[0m            \x1b[90m•  " + DISCORD + "\x1b[0m")
+        print("   \x1b[91m[0]\x1b[0m  \x1b[97mQuitter\x1b[0m")
+        print("  \x1b[38;2;120;200;255m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\x1b[0m")
         c = ask("choix")
         if c is None or str(c).lower() in ("0", "q", "quit", "exit"):
             return
